@@ -94,13 +94,15 @@
   const themeToggleBtn = document.getElementById('theme-toggle');
   const motionToggleBtn = document.getElementById('motion-toggle');
 
+  let themeFadeTimer = 0;
+
   const syncControlLabels = () => {
     const theme = getTheme();
     const reduced = isReducedMotion();
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = theme === 'dark' ? 'Obsidian' : 'Ivory';
+      themeToggleBtn.textContent = theme === 'dark' ? 'Sapphire' : 'Quartz';
       themeToggleBtn.setAttribute('aria-pressed', String(theme === 'light'));
-      themeToggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to Editorial Ivory light theme' : 'Switch to Obsidian Dark theme');
+      themeToggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to Alabaster Quartz light theme' : 'Switch to Smoked Sapphire dark theme');
     }
     if (motionToggleBtn) {
       motionToggleBtn.textContent = reduced ? 'Motion: Reduced' : 'Motion: On';
@@ -110,6 +112,11 @@
 
   const setTheme = (next, persist = true) => {
     const val = next === 'light' ? 'light' : 'dark';
+    if (!isReducedMotion()) {
+      window.clearTimeout(themeFadeTimer);
+      root.classList.add('is-theme-fading');
+      themeFadeTimer = window.setTimeout(() => root.classList.remove('is-theme-fading'), 200);
+    }
     root.setAttribute('data-theme', val);
     root.style.colorScheme = val;
     if (persist) {
@@ -137,7 +144,7 @@
     themeToggleBtn.addEventListener('click', () => {
       const next = getTheme() === 'dark' ? 'light' : 'dark';
       setTheme(next);
-      showToast(next === 'dark' ? 'Switched to Obsidian Dark' : 'Switched to Editorial Ivory');
+      showToast(next === 'dark' ? 'Switched to Smoked Sapphire Glass' : 'Switched to Alabaster Frosted Quartz');
     });
   }
 
@@ -450,26 +457,44 @@
       }
     }
 
-    /* Compositor-only single-layer Bento cursor spotlight (fine pointer only) */
+    /* Frame-coalesced Fresnel rim glint (cached rect, 0 layout thrash, 1 rAF) */
     const finePtr = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (finePtr) {
       const cells = Array.from(document.querySelectorAll('.bento-cell'));
       let activeCell = null;
+      let cachedRect = null;
+      let queued = false;
+      let ptrX = 0;
+      let ptrY = 0;
+      window.addEventListener('scroll', () => { cachedRect = null; }, { passive: true });
       cells.forEach((cell) => {
         cell.addEventListener('pointerenter', () => {
           if (activeCell && activeCell !== cell) activeCell.classList.remove('is-spotlit');
           activeCell = cell;
+          cachedRect = null;
           if (!isReducedMotion()) cell.classList.add('is-spotlit');
         }, { passive: true });
         cell.addEventListener('pointermove', (ev) => {
           if (isReducedMotion()) return;
-          const r = cell.getBoundingClientRect();
-          cell.style.setProperty('--mx', `${(ev.clientX - r.left).toFixed(1)}px`);
-          cell.style.setProperty('--my', `${(ev.clientY - r.top).toFixed(1)}px`);
+          ptrX = ev.clientX;
+          ptrY = ev.clientY;
+          if (!queued) {
+            queued = true;
+            scheduler.nextFrame(() => {
+              queued = false;
+              if (activeCell !== cell) return;
+              cachedRect = cachedRect || cell.getBoundingClientRect();
+              cell.style.setProperty('--mx', `${(ptrX - cachedRect.left).toFixed(1)}px`);
+              cell.style.setProperty('--my', `${(ptrY - cachedRect.top).toFixed(1)}px`);
+            });
+          }
         }, { passive: true });
         cell.addEventListener('pointerleave', () => {
           cell.classList.remove('is-spotlit');
-          if (activeCell === cell) activeCell = null;
+          if (activeCell === cell) {
+            activeCell = null;
+            cachedRect = null;
+          }
         }, { passive: true });
       });
     }
@@ -2514,14 +2539,14 @@
 
         {
           id: 'act-theme',
-          label: `Switch Theme (Current: ${getTheme() === 'dark' ? 'Obsidian Dark' : 'Editorial Ivory'})`,
-          sub: 'Toggle Obsidian Optical Observatory and Editorial Gallery Ivory',
+          label: `Switch Theme (Current: ${getTheme() === 'dark' ? 'Smoked Sapphire' : 'Alabaster Quartz'})`,
+          sub: 'Toggle Smoked Sapphire Glass and Alabaster Frosted Quartz',
           cat: 'Display',
-          keys: 'theme dark light obsidian ivory color mode',
+          keys: 'theme dark light sapphire quartz glass color mode',
           run: () => {
             const next = getTheme() === 'dark' ? 'light' : 'dark';
             setTheme(next);
-            showToast(next === 'dark' ? 'Switched to Obsidian Dark' : 'Switched to Editorial Ivory');
+            showToast(next === 'dark' ? 'Switched to Smoked Sapphire Glass' : 'Switched to Alabaster Frosted Quartz');
           },
         },
         {
