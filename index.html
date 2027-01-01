@@ -3,10 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Shahzaib ur Rehman | AI Researcher &amp; Systems Engineer</title>
   <meta name="description" content="Shahzaib ur Rehman, PhD Researcher in Artificial Intelligence at Bahria University Islamabad. GPU electromagnetic simulation, physics-informed deep learning, MIMO radar imaging, edge vision, and Android apps.">
   <meta name="author" content="Shahzaib ur Rehman">
   <link rel="canonical" href="https://shahzaibshazoo.github.io/">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        const t = localStorage.getItem('sr-theme');
+        const theme = (t === 'light' || t === 'dark') ? t : 'light';
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        const m = localStorage.getItem('sr-motion');
+        const osReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const motion = (m === 'reduced' || m === 'full') ? m : (osReduced ? 'reduced' : 'full');
+        root.setAttribute('data-motion', motion);
+      } catch (_) {
+        root.setAttribute('data-theme', 'light');
+        root.setAttribute('data-motion', 'full');
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,18 +35,55 @@
 <body>
   <a href="#content" class="skip-link">Skip to main content</a>
 
+  <!-- Compositor-only scroll progress rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <!-- Top Dossier Bar -->
   <div class="dossier-bar">
     <div class="wrap dossier-inner">
-      <span class="mono-meta">PhD Researcher in Artificial Intelligence</span>
-      <span class="mono-meta">Bahria University, Islamabad &middot; UTC+5</span>
+      <span>PhD Researcher in Artificial Intelligence</span>
+      <div class="dossier-right">
+        <span>Bahria University, Islamabad &middot; UTC+5</span>
+        <span class="clock-pill tabular" aria-label="Current local time in Islamabad">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span id="pkt-clock-bar">PKT --:--</span>
+        </span>
+      </div>
     </div>
   </div>
 
+  <!-- Sticky Architectural Header -->
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="site-brand" href="#content" aria-current="page">Shahzaib ur Rehman</a>
+      <a class="site-brand" href="#content">Shahzaib ur Rehman</a>
 
       <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-links" id="primary-nav-list">
+          <li><a href="#work" data-nav-target="work">Selected Work</a></li>
+          <li><a href="#publications" data-nav-target="publications">Publications</a></li>
+          <li><a href="#background" data-nav-target="background">Background</a></li>
+          <li><a href="#apps" data-nav-target="apps">Android Apps</a></li>
+          <li><a href="#contact" data-nav-target="contact">Contact</a></li>
+        </ul>
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="cmd-open-btn" aria-label="Open command palette">
+          <span>Jump</span>
+          <span class="kbd-hint" aria-hidden="true">Ctrl K</span>
+        </button>
+
+        <button type="button" class="tool-btn" id="motion-toggle" aria-pressed="false" aria-label="Toggle reduced motion">
+          Motion: On
+        </button>
+
+        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch color theme">
+          Paper
+        </button>
+
         <button
           class="menu-button"
           type="button"
@@ -35,60 +91,111 @@
           popovertargetaction="toggle"
           aria-controls="site-menu"
         >
-          <svg class="menu-icon" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
             <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
           </svg>
           <span>Menu</span>
         </button>
-
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#work">Selected Work</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#background">Background</a></li>
-          <li><a href="#apps">Android Apps</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
+  <!-- Native Popover Mobile Drawer -->
+  <nav id="site-menu" class="mobile-menu-popover" popover="auto" aria-label="Mobile navigation">
+    <ul class="mobile-menu-list">
+      <li><a href="#work">01 &middot; Selected Work</a></li>
+      <li><a href="#publications">02 &middot; Publications</a></li>
+      <li><a href="#background">03 &middot; Background</a></li>
+      <li><a href="#apps">04 &middot; Android Apps</a></li>
+      <li><a href="#contact">05 &middot; Contact</a></li>
+    </ul>
+  </nav>
+
   <main>
     <div class="wrap">
-      <section class="intro" aria-labelledby="content">
-        <h1 id="content" tabindex="-1">Shahzaib ur Rehman</h1>
-        <p class="lead">
-          I build GPU electromagnetic solvers, physics-informed deep learning models for radar medical imaging, and low-level edge and mobile systems.
-        </p>
-        <p class="sublead">
-          PhD student in Artificial Intelligence at Bahria University, Islamabad (H-11 Campus), supervised by Dr. Joddat Fatima. Chief Operating Officer and Technical Lead at SoftSkills Engineering. Available for research collaborations and remote AI or ML engineering roles worldwide.
-        </p>
+      <!-- ================================================================
+           HERO BAY: Identity + Live WaveForge 2D TMz Yee-Grid FDTD Tank
+           ================================================================ -->
+      <section class="hero-section" aria-labelledby="content">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">EM SOLVERS &middot; MIMO RADAR ML &middot; BARE-METAL SYSTEMS</p>
+            <h1 id="content" class="hero-title" tabindex="-1">Shahzaib ur Rehman</h1>
+            <p class="hero-lead">
+              I build GPU electromagnetic solvers, physics-informed deep learning models for radar medical imaging, and low-level edge and mobile systems.
+            </p>
+            <p class="hero-sublead">
+              PhD student in Artificial Intelligence at Bahria University, Islamabad (H-11 Campus), supervised by Dr. Joddat Fatima. Chief Operating Officer and Technical Lead at SoftSkills Engineering. Available for research collaborations and remote AI or ML engineering roles worldwide.
+            </p>
 
-        <div class="action-row">
-          <a class="btn-primary" href="mailto:shahzaibelbert@gmail.com">Email shahzaibelbert@gmail.com</a>
-          <a class="btn-secondary" href="https://github.com/shahzaibshazoo" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn-secondary" href="https://scholar.google.com/citations?user=-8eqch4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a class="btn-secondary" href="https://www.linkedin.com/in/shahzaib-ur-rehman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn-secondary" href="https://orcid.org/0009-0004-2662-1013" target="_blank" rel="noopener noreferrer">ORCID</a>
+            <div class="action-row">
+              <a class="btn-primary" href="mailto:shahzaibelbert@gmail.com">Email shahzaibelbert@gmail.com</a>
+              <a class="btn-secondary" href="https://github.com/shahzaibshazoo" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn-secondary" href="https://scholar.google.com/citations?user=-8eqch4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+              <a class="btn-secondary" href="https://www.linkedin.com/in/shahzaib-ur-rehman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn-secondary" href="https://orcid.org/0009-0004-2662-1013" target="_blank" rel="noopener noreferrer">ORCID</a>
+            </div>
+
+            <dl class="fact-strip">
+              <div class="fact-item">
+                <dt>Research record</dt>
+                <dd>10 papers across IEEE and Springer (7 published or accepted, 3 under review)</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Core domains</dt>
+                <dd>MIMO radar, 3D GPU FDTD simulation, biomedical imaging, edge vision</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Academic email</dt>
+                <dd><a href="mailto:09-213262-001@student.bahria.edu.pk">09-213262-001@student.bahria.edu.pk</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Live 2D Yee-Grid FDTD Instrument Bay -->
+          <aside class="instrument-bay" aria-label="Interactive WaveForge 2D electromagnetic wave solver">
+            <div class="instrument-head">
+              <span class="instrument-label">WaveForge Live 2D TMz Yee-Grid</span>
+              <span class="instrument-tag">Browser demo of 3D GPU solver</span>
+            </div>
+
+            <div class="fdtd-stage">
+              <canvas
+                id="waveforge-canvas"
+                class="fdtd-canvas"
+                width="120"
+                height="64"
+                aria-label="Interactive 2D finite-difference time-domain wave propagation canvas. Click or tap to inject a Gaussian dipole pulse."
+              ></canvas>
+              <span class="fdtd-overlay-hint">Click or tap tank to emit Gaussian dipole</span>
+            </div>
+
+            <div class="fdtd-controls">
+              <div class="preset-group" role="group" aria-label="Wave tank preset">
+                <button type="button" class="chip-btn" data-wf-preset="brain-phantom" aria-pressed="true">Brain Phantom</button>
+                <button type="button" class="chip-btn" data-wf-preset="mimo-8tx" aria-pressed="false">8-Tx MIMO</button>
+                <button type="button" class="chip-btn" data-wf-preset="free-space-dipole" aria-pressed="false">Free Space</button>
+              </div>
+              <div class="sim-actions">
+                <button type="button" class="chip-btn" id="wf-toggle" aria-pressed="false">Pause</button>
+                <button type="button" class="chip-btn" id="wf-clear">Clear</button>
+              </div>
+            </div>
+
+            <div class="telemetry-strip tabular">
+              <span id="wf-fps">60 FPS &middot; 0.30 ms</span>
+              <span id="wf-peak">|Ez|max 0.00</span>
+              <span>120&times;64 &middot; S=0.50</span>
+            </div>
+          </aside>
         </div>
-
-        <dl class="fact-strip">
-          <div class="fact-item">
-            <dt>Research record</dt>
-            <dd>10 papers across IEEE and Springer (7 published or accepted, 3 under review)</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Core domains</dt>
-            <dd>MIMO radar, 3D GPU FDTD simulation, biomedical imaging, edge vision</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Academic email</dt>
-            <dd><a href="mailto:09-213262-001@student.bahria.edu.pk">09-213262-001@student.bahria.edu.pk</a></dd>
-          </div>
-        </dl>
       </section>
 
+      <!-- ================================================================
+           SECTION 01: Selected Systems and Research
+           ================================================================ -->
       <section id="work" class="section" aria-labelledby="heading-work">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-num" aria-hidden="true">01</span>
           <div>
             <h2 id="heading-work">Selected systems and research</h2>
@@ -96,425 +203,935 @@
           </div>
         </div>
 
-        <div class="featured-project">
-          <div class="project-meta">
-            <span class="tag-support">Flagship Open Source</span>
-            <span class="mono-meta">PyTorch, CUDA, Python, NumPy, SciPy</span>
-          </div>
-          <h3>
-            <a href="https://github.com/shahzaibshazoo/waveforge" target="_blank" rel="noopener noreferrer">WaveForge: GPU-Native 3D Electromagnetic FDTD Solver</a>
-          </h3>
-          <p class="project-desc">
-            A 3D Maxwell solver running entirely on the GPU to model how radio waves travel through biological tissue. Built with CPML boundary conditions, Cole-Cole dispersive tissue models, MIMO antenna arrays, DAS image reconstruction, and differentiable physics for end-to-end training.
-          </p>
-          <dl class="spec-inline">
-            <div>
-              <dt>Throughput</dt>
-              <dd class="tabular">567 Mcells/s (21.8x to 92x faster than Meep across setups)</dd>
+        <div class="systems-grid">
+          <!-- 01A: WaveForge Flagship Card -->
+          <article class="sys-card sys-card--wide reveal" data-project-id="waveforge" data-skills="Python,CUDA,PyTorch,NumPy,SciPy,3D Maxwell FDTD,Cole-Cole tissue models,Meep">
+            <div class="sys-card-head">
+              <span class="tag tag--accent">Flagship Open Source</span>
+              <span class="mono-stack">PyTorch, CUDA, Python, NumPy, SciPy</span>
             </div>
-            <div>
-              <dt>Verification</dt>
-              <dd class="tabular">67 analytical physics CI tests</dd>
-            </div>
-            <div>
-              <dt>Dataset generated</dt>
-              <dd class="tabular">7,160 validated MIMO brain-bleed samples</dd>
-            </div>
-          </dl>
-        </div>
+            <div class="sys-card-body">
+              <div class="wf-split">
+                <div>
+                  <h3>
+                    <a href="https://github.com/shahzaibshazoo/waveforge" target="_blank" rel="noopener noreferrer">WaveForge: GPU-Native 3D Electromagnetic FDTD Solver</a>
+                  </h3>
+                  <p class="sys-desc" style="margin-top:0.5rem;">
+                    A 3D Maxwell solver running entirely on the GPU to model how radio waves travel through biological tissue. Built with CPML boundary conditions, Cole-Cole dispersive tissue models, MIMO antenna arrays, DAS image reconstruction, and differentiable physics for end-to-end training.
+                  </p>
+                  <dl class="spec-inline">
+                    <div>
+                      <dt>Throughput</dt>
+                      <dd class="tabular">567 Mcells/s (21.8x to 92x faster than Meep across setups)</dd>
+                    </div>
+                    <div>
+                      <dt>Verification</dt>
+                      <dd class="tabular">67 analytical physics CI tests</dd>
+                    </div>
+                    <div>
+                      <dt>Dataset generated</dt>
+                      <dd class="tabular">7,160 validated MIMO brain-bleed samples</dd>
+                    </div>
+                  </dl>
+                </div>
 
-        <ul class="work-list" role="list">
-          <li class="work-row">
-            <div class="work-main">
-              <h3>PhysioMIMO-Net</h3>
-              <p>
-                Multi-stream physics-informed deep learning architecture that classifies four types of intracranial hemorrhage directly from raw MIMO radar signals without manual beamforming. Reached 87.37% four-class accuracy and 100% sensitivity on binary bleed screening. Under review at IEEE Journal of Biomedical and Health Informatics.
-              </p>
+                <!-- Interactive Verified README Benchmark Chart -->
+                <div class="micro-panel" aria-label="WaveForge measured Tesla T4 versus Meep CPU benchmark scaling">
+                  <div class="micro-panel-head">
+                    <span class="micro-title">Tesla T4 vs Meep CPU Scaling</span>
+                    <div class="preset-group" role="group" aria-label="Benchmark metric mode">
+                      <button type="button" class="chip-btn" data-wf-chart="speedup" aria-pressed="true">Speedup vs Meep</button>
+                      <button type="button" class="chip-btn" data-wf-chart="mcells" aria-pressed="false">Mcells/s</button>
+                    </div>
+                  </div>
+                  <div class="bench-bars" id="wf-bench-bars"></div>
+                  <p class="micro-caption">Verified README benchmarks on Kaggle 2&times;T4 and Colab T4 vs Meep CPU.</p>
+                </div>
+              </div>
             </div>
-            <div class="work-side">
-              <span class="mono-meta">2025 to 2026</span>
+          </article>
+
+          <!-- 01B: PhysioMIMO-Net Card -->
+          <article class="sys-card reveal" data-project-id="physiomimo" data-skills="PyTorch,MIMO radar,Physics-Informed ML,CNNs,DoA estimation (MUSIC, ESPRIT),beamforming">
+            <div class="sys-card-head">
+              <span class="tag tag--warn">2025 to 2026 &middot; Under review</span>
               <span class="mono-stack">PyTorch, MIMO Radar, PINNs</span>
             </div>
-          </li>
-
-          <li class="work-row">
-            <div class="work-main">
-              <h3>
-                <a href="https://github.com/shahzaibshazoo/atlas-edge" target="_blank" rel="noopener noreferrer">ATLAS-Edge</a>
-              </h3>
-              <p>
-                Backprop-free closed-form computer vision for microcontrollers and edge hardware with replay-free 16.25 KiB int64 Gram exact continual learning and zero-bit unlearning.
+            <div class="sys-card-body">
+              <h3>PhysioMIMO-Net</h3>
+              <p class="sys-desc">
+                Multi-stream physics-informed deep learning architecture that classifies four types of intracranial hemorrhage directly from raw MIMO radar signals without manual beamforming. Reached 87.37% four-class accuracy and 100% sensitivity on binary bleed screening. Under review at IEEE Journal of Biomedical and Health Informatics.
               </p>
-            </div>
-            <div class="work-side">
-              <span class="mono-meta">Open Source</span>
-              <span class="mono-stack">C, Edge ML, MCUs</span>
-            </div>
-          </li>
 
-          <li class="work-row">
-            <div class="work-main">
+              <!-- Interactive 8-Element UCA Radar + 4-Stream Raw RF Schematic -->
+              <div class="micro-panel">
+                <div class="micro-panel-head">
+                  <span class="micro-title">8-Antenna UCA &amp; 4-Stream RF Schematic</span>
+                  <div class="preset-group" role="group" aria-label="Select hemorrhage class schematic">
+                    <button type="button" class="chip-btn" data-mimo-class="normal" aria-pressed="true">Normal</button>
+                    <button type="button" class="chip-btn" data-mimo-class="epidural" aria-pressed="false">Epidural</button>
+                    <button type="button" class="chip-btn" data-mimo-class="subdural" aria-pressed="false">Subdural</button>
+                    <button type="button" class="chip-btn" data-mimo-class="ich" aria-pressed="false">ICH</button>
+                  </div>
+                </div>
+                <div class="mimo-stage">
+                  <svg class="mimo-svg" id="mimo-uca-svg" viewBox="0 0 150 130" aria-label="Illustrative 8-antenna circular array geometry around cranial phantom"></svg>
+                  <div class="mimo-traces" id="mimo-traces"></div>
+                </div>
+                <div class="mimo-metrics tabular">
+                  <span>4-Class Acc: <strong>87.37%</strong></span>
+                  <span>Binary Bleed Sens: <strong>100%</strong></span>
+                </div>
+                <p class="micro-caption">Illustrative schematic of raw RF moveout geometry, not clinical patient scan data.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 01C: Ferrite OS Card -->
+          <article class="sys-card reveal" data-project-id="ferrite" data-skills="Rust,bare-metal ARM64,Raspberry Pi,Linux">
+            <div class="sys-card-head">
+              <span class="tag tag--ok">Active</span>
+              <span class="mono-stack">Rust, ARM64 Assembly</span>
+            </div>
+            <div class="sys-card-body">
               <h3>
                 <a href="https://github.com/shahzaibshazoo/ferrite-os" target="_blank" rel="noopener noreferrer">Ferrite OS</a>
               </h3>
-              <p>
-                Bare-metal operating system written from scratch for the Raspberry Pi 4 with its own kernel, drivers, file systems, and graphics stack. No Linux kernel and no C dependencies.
+              <p class="sys-desc">
+                Bare-metal operating system written from scratch for the Raspberry Pi 4 with its own kernel, drivers, file systems, and graphics stack. About 190,000 lines of Rust and AArch64 assembly with no Linux kernel and no C or C++ dependencies. Emulator tests pass with login, desktop, and hardware board testing next.
               </p>
-            </div>
-            <div class="work-side">
-              <span class="mono-meta">Active</span>
-              <span class="mono-stack">Rust, ARM64 Assembly</span>
-            </div>
-          </li>
 
-          <li class="work-row">
-            <div class="work-main">
+              <!-- Interactive Boot Sequence + BCM2711 Memory Map -->
+              <div class="micro-panel">
+                <div class="micro-panel-head">
+                  <span class="micro-title">AArch64 Boot Pipeline &amp; BCM2711 Map</span>
+                  <button type="button" class="chip-btn" id="ferrite-replay">Replay Boot</button>
+                </div>
+                <div class="ferrite-console tabular" id="ferrite-console" aria-live="polite"></div>
+                <div class="mem-map" role="group" aria-label="Inspect BCM2711 memory segments">
+                  <button type="button" class="mem-seg" data-mem="kernel" aria-pressed="true">0x00080000<br>Kernel</button>
+                  <button type="button" class="mem-seg" data-mem="smp" aria-pressed="false">4-Core SMP<br>Stacks</button>
+                  <button type="button" class="mem-seg" data-mem="fs" aria-pressed="false">FAT / ext2<br>VFS Cache</button>
+                  <button type="button" class="mem-seg" data-mem="mmio" aria-pressed="false">BCM2711<br>MMIO / Net</button>
+                </div>
+                <div class="mem-detail" id="ferrite-mem-detail">Kernel entry: Rust + AArch64 boot, EL2 to EL1 drop, MMU paging, 4-core scheduler.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 01D: Polymarket Paper Trail Card -->
+          <article class="sys-card reveal" data-project-id="polymarket" data-skills="Python,Scikit-learn,SQL,Bash,Git">
+            <div class="sys-card-head">
+              <span class="tag tag--support">Open Source &middot; Paper Trading Only</span>
+              <span class="mono-stack">Python, Forecasting</span>
+            </div>
+            <div class="sys-card-body">
               <h3>
                 <a href="https://github.com/shahzaibshazoo/polymarket-paper-trail" target="_blank" rel="noopener noreferrer">Polymarket Paper Trail</a>
               </h3>
-              <p>
-                Public, tamper-evident forecasting ledger for Polymarket where predictions are committed before market resolution and graded transparently against the live market price. Paper trading only.
+              <p class="sys-desc">
+                Public, tamper-evident forecasting ledger for Polymarket where predictions are committed via GitHub Actions before market resolution and graded transparently against the live market price. Paper trading only with no orders placed.
               </p>
-            </div>
-            <div class="work-side">
-              <span class="mono-meta">Open Source</span>
-              <span class="mono-stack">Python, Forecasting</span>
-            </div>
-          </li>
 
-          <li class="work-row">
-            <div class="work-main">
-              <h3>RIN-PO &amp; Hybrid Quantum-Classical Clinical ML</h3>
-              <p>
-                Published recurrent imputation network (RIN-PO) for reconstructing sparse sensor time series in Springer Knowledge and Information Systems, alongside hybrid quantum-classical classifiers for PCOS diagnostics in Springer Quantum Machine Intelligence.
+              <!-- Zero-Origin Brier Score Delta Caliper + Live SHA-256 Chain -->
+              <div class="micro-panel">
+                <div class="micro-panel-head">
+                  <span class="micro-title">Historical Brier Caliper (114,024 Markets)</span>
+                  <span class="mono-stack tabular">-1.48% error</span>
+                </div>
+                <div class="brier-caliper tabular">
+                  <div class="caliper-row">
+                    <span>Model Brier</span>
+                    <div class="caliper-track"><div class="caliper-bar caliper-bar--model" style="width:79.7%;"></div></div>
+                    <span>0.09964</span>
+                  </div>
+                  <div class="caliper-row">
+                    <span>Market Price</span>
+                    <div class="caliper-track"><div class="caliper-bar caliper-bar--market" style="width:80.9%;"></div></div>
+                    <span>0.10113</span>
+                  </div>
+                </div>
+                <p class="micro-caption">140.5M price points. Transparent README caveat: edge vanished in liquid markets and decayed in late test window.</p>
+
+                <div class="chain-box">
+                  <div class="micro-panel-head" style="margin-bottom:0.35rem;">
+                    <span class="micro-title">Illustrative SHA-256 Commit Chain</span>
+                    <button type="button" class="chip-btn" id="chain-tamper-btn" aria-pressed="false">Simulate Tamper</button>
+                  </div>
+                  <div class="chain-blocks tabular" id="chain-blocks"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 01E: Bitplane RTX Run Kit (Verified Public Repo Added) -->
+          <article class="sys-card reveal" data-project-id="bitplane" data-skills="Python,CUDA,PyTorch,Transformers,Hugging Face,Linux,Bash">
+            <div class="sys-card-head">
+              <span class="tag tag--support">Open Source &middot; Benchmark Kit</span>
+              <span class="mono-stack">Python, CUDA 12.8+, PyTorch, KV-Cache</span>
+            </div>
+            <div class="sys-card-body">
+              <h3>
+                <a href="https://github.com/shahzaibshazoo/bitplane-rtx-run" target="_blank" rel="noopener noreferrer">Bitplane RTX Run Kit (16K to 1M Context)</a>
+              </h3>
+              <p class="sys-desc">
+                Reproducible single-GPU long-context evaluation suite built for the NVIDIA RTX 5070 Ti (16 GB, Ubuntu). Evaluates five open-weight LLMs across seven context lengths from 16K to 1M tokens comparing exact FlashAttention-2 against sparse and quantized KV-cache methods.
+              </p>
+
+              <!-- Interactive Log2 16K-1M Context Ladder -->
+              <div class="micro-panel">
+                <div class="micro-panel-head">
+                  <span class="micro-title">Log2 Context Ladder &amp; Verified Sweep Scope</span>
+                  <span class="mono-stack tabular" id="bp-tokens-readout">128K tokens (2^17)</span>
+                </div>
+                <div class="ladder-steps tabular" role="group" aria-label="Inspect context length step">
+                  <button type="button" class="ladder-btn" data-bp-len="16K" aria-pressed="false">16K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="32K" aria-pressed="false">32K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="64K" aria-pressed="false">64K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="128K" aria-pressed="true">128K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="256K" aria-pressed="false">256K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="512K" aria-pressed="false">512K</button>
+                  <button type="button" class="ladder-btn" data-bp-len="1M" aria-pressed="false">1M</button>
+                </div>
+                <div class="model-chips">
+                  <span class="tag">Qwen2.5-7B-1M</span>
+                  <span class="tag">Llama-3-8B-1M</span>
+                  <span class="tag">MegaBeam-Mistral-7B</span>
+                  <span class="tag">Gemma-3-4B</span>
+                  <span class="tag">Granite-3.1-8B</span>
+                </div>
+                <p class="micro-caption" id="bp-method-note">
+                  Methods: FA2 (exact), Quest, KIVI 2-bit, ShadowKV, SnapKV, StreamingLLM, PopKV, OURS Fast, OURS High-Acc, SparQ, FIER. OOM cells logged explicitly as not runnable.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 01F: ATLAS-Edge (404 Link Fixed Cleanly) -->
+          <article class="sys-card reveal" data-project-id="atlas-edge" data-skills="C,OpenCV,CNNs">
+            <div class="sys-card-head">
+              <span class="tag tag--muted">Repository unavailable</span>
+              <span class="mono-stack">C, Edge ML, MCUs</span>
+            </div>
+            <div class="sys-card-body">
+              <h3>ATLAS-Edge</h3>
+              <p class="sys-desc">
+                Backprop-free closed-form computer vision for microcontrollers and edge hardware with replay-free 16.25 KiB int64 Gram exact continual learning and zero-bit unlearning.
               </p>
             </div>
-            <div class="work-side">
-              <span class="mono-meta">2025</span>
+          </article>
+
+          <!-- 01G: RIN-PO & Hybrid Quantum-Classical Clinical ML -->
+          <article class="sys-card reveal" data-project-id="rinpo" data-skills="PyTorch,TensorFlow,Keras,LSTMs,Scikit-learn">
+            <div class="sys-card-head">
+              <span class="tag tag--ok">2025 &middot; Published</span>
               <span class="mono-stack">Springer KAIS &amp; QMI</span>
             </div>
-          </li>
-        </ul>
+            <div class="sys-card-body">
+              <h3>RIN-PO &amp; Hybrid Quantum-Classical Clinical ML</h3>
+              <p class="sys-desc">
+                Published recurrent imputation network (RIN-PO) for reconstructing sparse sensor time series in Springer Knowledge and Information Systems, alongside hybrid quantum-classical classifiers for PCOS diagnostics in Springer Quantum Machine Intelligence.
+              </p>
+              <p class="micro-caption"><a href="#publications">Inspect citations and BibTeX in Section 02</a></p>
+            </div>
+          </article>
+        </div>
       </section>
 
+      <!-- ================================================================
+           SECTION 02: Publications (10 Verified Papers + Live Search + BibTeX)
+           ================================================================ -->
       <section id="publications" class="section" aria-labelledby="heading-publications">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-num" aria-hidden="true">02</span>
           <div>
             <h2 id="heading-publications">Publications</h2>
-            <p class="section-note">10 papers authored across IEEE and Springer journals and international conferences.</p>
+            <p class="section-note">10 papers authored across IEEE and Springer journals and international conferences. Expand any entry to copy verified BibTeX.</p>
           </div>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter publications by category">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (10)</button>
-          <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">Journal (2)</button>
-          <button type="button" class="filter-btn" data-filter="review" aria-pressed="false">Under review (3)</button>
-          <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">Conference (5)</button>
-          <span id="pub-status" class="pub-status" aria-live="polite">Showing 10 of 10 papers</span>
+        <div class="pub-controls">
+          <div class="pub-tabs" role="tablist" aria-label="Filter publications by category">
+            <span class="pub-tab-indicator" aria-hidden="true"></span>
+            <button type="button" class="pub-tab" role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="pub-list">
+              <span>All</span><span class="pub-tab-count" data-count-for="all">10</span>
+            </button>
+            <button type="button" class="pub-tab" role="tab" id="tab-journal" data-filter="journal" aria-selected="false" tabindex="-1" aria-controls="pub-list">
+              <span>Journal</span><span class="pub-tab-count" data-count-for="journal">2</span>
+            </button>
+            <button type="button" class="pub-tab" role="tab" id="tab-review" data-filter="review" aria-selected="false" tabindex="-1" aria-controls="pub-list">
+              <span>Under review</span><span class="pub-tab-count" data-count-for="review">3</span>
+            </button>
+            <button type="button" class="pub-tab" role="tab" id="tab-conference" data-filter="conference" aria-selected="false" tabindex="-1" aria-controls="pub-list">
+              <span>Conference</span><span class="pub-tab-count" data-count-for="conference">5</span>
+            </button>
+          </div>
+
+          <div class="pub-search-wrap">
+            <label class="sr-only" for="pub-search">Search publications by title, author, venue, or year</label>
+            <input id="pub-search" class="pub-search-input" type="search" placeholder="Filter title, author, venue, year..." autocomplete="off" spellcheck="false" aria-describedby="pub-live-count">
+            <button type="button" id="pub-search-clear" class="pub-search-clear" aria-label="Clear publication search" hidden>&times;</button>
+          </div>
         </div>
 
-        <ol class="pub-list" role="list">
-          <li class="pub-row" data-category="review">
+        <div class="pub-status-row">
+          <span id="pub-live-count" role="status" aria-live="polite" aria-atomic="true">Showing 10 of 10 papers</span>
+          <span id="pub-live-action" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+
+        <ol id="pub-list" class="pub-list" role="tabpanel" aria-labelledby="tab-all">
+          <!-- 1 -->
+          <li class="pub-item" data-category="review">
             <div class="pub-rail">
-              <span class="pub-year tabular">2026</span>
-              <span class="pub-type">Under review</span>
+              <span class="pub-year tabular" data-bib-field="year">2026</span>
+              <span class="tag tag--warn">Under review</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">PhysioMIMO-Net: Physics-Informed Multi-Stream Deep Learning for Four-Class Intracranial Hemorrhage Classification from Raw MIMO Radar Signals</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong> and J. Fatima</p>
-              <p class="pub-venue"><cite>IEEE Journal of Biomedical and Health Informatics</cite></p>
+              <p class="pub-title" data-bib-field="title">PhysioMIMO-Net: Physics-Informed Multi-Stream Deep Learning for Four-Class Intracranial Hemorrhage Classification from Raw MIMO Radar Signals</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span> and <span class="pub-author">J. Fatima</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">IEEE Journal of Biomedical and Health Informatics</cite></p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-1">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-1" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="journal">
+          <!-- 2 -->
+          <li class="pub-item" data-category="journal">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type pub-type-published">Journal</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--ok">Journal</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Hybrid Quantum-Classical Machine Learning for Enhanced PCOS Classification</p>
-              <p class="pub-authors">M. S. Sarwar and <strong>S. U. Rehman</strong></p>
-              <p class="pub-venue">
-                <cite>Quantum Machine Intelligence</cite> (Springer), vol. 7, no. 83.
-                <a class="doi-link" href="https://doi.org/10.1007/s42484-025-00307-y" target="_blank" rel="noopener noreferrer">DOI 10.1007/s42484-025-00307-y</a>
-              </p>
+              <p class="pub-title" data-bib-field="title">Hybrid Quantum-Classical Machine Learning for Enhanced PCOS Classification</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author">M. S. Sarwar</span> and <span class="pub-author pub-author--self">S. U. Rehman</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">Quantum Machine Intelligence</cite> (Springer), vol. <span data-bib-field="volume">7</span>, no. <span data-bib-field="number">83</span>.</p>
+              <div class="pub-actions">
+                <a class="pub-action-link" href="https://doi.org/10.1007/s42484-025-00307-y" target="_blank" rel="noopener noreferrer" data-bib-field="doi" data-bib-value="10.1007/s42484-025-00307-y">DOI 10.1007/s42484-025-00307-y</a>
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-2">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-2" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="journal">
+          <!-- 3 -->
+          <li class="pub-item" data-category="journal">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type pub-type-published">Journal</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--ok">Journal</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Recurrent Imputation Network with Patterned Output (RIN-PO) for Sparse Data</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong> and M. S. Sarwar</p>
-              <p class="pub-venue"><cite>Knowledge and Information Systems</cite> (Springer)</p>
+              <p class="pub-title" data-bib-field="title">Recurrent Imputation Network with Patterned Output (RIN-PO) for Sparse Data</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span> and <span class="pub-author">M. S. Sarwar</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">Knowledge and Information Systems</cite> (Springer)</p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-3">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-3" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="review">
+          <!-- 4 -->
+          <li class="pub-item" data-category="review">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type">Under review</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--warn">Under review</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Performance Evaluation of Multidimensional DOA Estimation Algorithms for Radar Applications</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong> et al.</p>
-              <p class="pub-venue"><cite>IEEE Transactions on Signal Processing</cite></p>
+              <p class="pub-title" data-bib-field="title">Performance Evaluation of Multidimensional DOA Estimation Algorithms for Radar Applications</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span> et al.</p>
+              <p class="pub-venue"><cite data-bib-field="venue">IEEE Transactions on Signal Processing</cite></p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-4">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-4" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="review">
+          <!-- 5 -->
+          <li class="pub-item" data-category="review">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type">Under review</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--warn">Under review</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Deep Learning Based Antenna Array Interpolation for Direction of Arrival Estimation in MIMO Radars</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong> et al.</p>
-              <p class="pub-venue"><cite>Multidimensional Systems and Signal Processing</cite></p>
+              <p class="pub-title" data-bib-field="title">Deep Learning Based Antenna Array Interpolation for Direction of Arrival Estimation in MIMO Radars</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span> et al.</p>
+              <p class="pub-venue"><cite data-bib-field="venue">Multidimensional Systems and Signal Processing</cite></p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-5">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-5" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="conference">
+          <!-- 6 -->
+          <li class="pub-item" data-category="conference">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type pub-type-conf">Conference</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--support">Conference</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">AI-Assisted DoA Estimation for MIMO Radar Applications</p>
-              <p class="pub-authors">I. Bari, <strong>S. U. Rehman</strong>, S. Mir, B. Hussain, M. M. Khan, and Y. Y. O. Al Balushi</p>
-              <p class="pub-venue">
-                <cite>IEEE-APS Topical Conference on Antennas and Propagation in Wireless Communications (APWC)</cite>, Palermo, Italy.
-                <a class="doi-link" href="https://doi.org/10.1109/APWC65665.2025.11190412" target="_blank" rel="noopener noreferrer">DOI 10.1109/APWC65665.2025.11190412</a>
-              </p>
+              <p class="pub-title" data-bib-field="title">AI-Assisted DoA Estimation for MIMO Radar Applications</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author">I. Bari</span>, <span class="pub-author pub-author--self">S. U. Rehman</span>, <span class="pub-author">S. Mir</span>, <span class="pub-author">B. Hussain</span>, <span class="pub-author">M. M. Khan</span>, and <span class="pub-author">Y. Y. O. Al Balushi</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">IEEE-APS Topical Conference on Antennas and Propagation in Wireless Communications (APWC)</cite>, Palermo, Italy.</p>
+              <div class="pub-actions">
+                <a class="pub-action-link" href="https://doi.org/10.1109/APWC65665.2025.11190412" target="_blank" rel="noopener noreferrer" data-bib-field="doi" data-bib-value="10.1109/APWC65665.2025.11190412">DOI 10.1109/APWC65665.2025.11190412</a>
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-6">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-6" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="conference">
+          <!-- 7 -->
+          <li class="pub-item" data-category="conference">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type pub-type-conf">Conference</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--support">Conference</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Deep Learning Framework for Sparse Subband Fusion and Bandwidth Extrapolation in Ultra-Wideband Radar</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong>, S. Mir, B. Hussain, and A. Imran</p>
-              <p class="pub-venue"><cite>20th International Conference on Emerging Technologies (ICET)</cite>, Peshawar, Pakistan</p>
+              <p class="pub-title" data-bib-field="title">Deep Learning Framework for Sparse Subband Fusion and Bandwidth Extrapolation in Ultra-Wideband Radar</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span>, <span class="pub-author">S. Mir</span>, <span class="pub-author">B. Hussain</span>, and <span class="pub-author">A. Imran</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">20th International Conference on Emerging Technologies (ICET)</cite>, Peshawar, Pakistan</p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-7">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-7" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="conference">
+          <!-- 8 -->
+          <li class="pub-item" data-category="conference">
             <div class="pub-rail">
-              <span class="pub-year tabular">2025</span>
-              <span class="pub-type pub-type-conf">Conference</span>
+              <span class="pub-year tabular" data-bib-field="year">2025</span>
+              <span class="tag tag--support">Conference</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Deep Feature Extraction with Pretrained CNNs for Sorghum Leaf Disease Classification Using SVM</p>
-              <p class="pub-authors">M. S. Sarwar and <strong>S. U. Rehman</strong></p>
-              <p class="pub-venue"><cite>22nd International Conference on Frontiers of Information Technology (FIT)</cite>, Islamabad, Pakistan</p>
+              <p class="pub-title" data-bib-field="title">Deep Feature Extraction with Pretrained CNNs for Sorghum Leaf Disease Classification Using SVM</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author">M. S. Sarwar</span> and <span class="pub-author pub-author--self">S. U. Rehman</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">22nd International Conference on Frontiers of Information Technology (FIT)</cite>, Islamabad, Pakistan</p>
+              <div class="pub-actions">
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-8">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-8" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="conference">
+          <!-- 9 -->
+          <li class="pub-item" data-category="conference">
             <div class="pub-rail">
-              <span class="pub-year tabular">2024</span>
-              <span class="pub-type pub-type-conf">Conference</span>
+              <span class="pub-year tabular" data-bib-field="year">2024</span>
+              <span class="tag tag--support">Conference</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Analogue and Digital Modulation Classification Using Deep Neural Networks</p>
-              <p class="pub-authors"><strong>S. U. Rehman</strong>, S. Mir, B. Hussain, and M. M. Khan</p>
-              <p class="pub-venue">
-                <cite>19th International Conference on Emerging Technologies (ICET)</cite>, Topi, Pakistan.
-                <a class="doi-link" href="https://doi.org/10.1109/ICET63392.2024.10935013" target="_blank" rel="noopener noreferrer">DOI 10.1109/ICET63392.2024.10935013</a>
-              </p>
+              <p class="pub-title" data-bib-field="title">Analogue and Digital Modulation Classification Using Deep Neural Networks</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author pub-author--self">S. U. Rehman</span>, <span class="pub-author">S. Mir</span>, <span class="pub-author">B. Hussain</span>, and <span class="pub-author">M. M. Khan</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">19th International Conference on Emerging Technologies (ICET)</cite>, Topi, Pakistan.</p>
+              <div class="pub-actions">
+                <a class="pub-action-link" href="https://doi.org/10.1109/ICET63392.2024.10935013" target="_blank" rel="noopener noreferrer" data-bib-field="doi" data-bib-value="10.1109/ICET63392.2024.10935013">DOI 10.1109/ICET63392.2024.10935013</a>
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-9">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-9" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
 
-          <li class="pub-row" data-category="conference">
+          <!-- 10 -->
+          <li class="pub-item" data-category="conference">
             <div class="pub-rail">
-              <span class="pub-year tabular">2024</span>
-              <span class="pub-type pub-type-conf">Conference</span>
+              <span class="pub-year tabular" data-bib-field="year">2024</span>
+              <span class="tag tag--support">Conference</span>
             </div>
             <div class="pub-body">
-              <p class="pub-title">Enhancing Amazon Product Review Analysis by Using Bidirectional LSTM Neural Networks</p>
-              <p class="pub-authors">M. S. Sarwar, U. Asgher, and <strong>S. U. Rehman</strong></p>
-              <p class="pub-venue">
-                <cite>19th International Conference on Emerging Technologies (ICET)</cite>, Topi, Pakistan.
-                <a class="doi-link" href="https://doi.org/10.1109/ICET63392.2024.10935260" target="_blank" rel="noopener noreferrer">DOI 10.1109/ICET63392.2024.10935260</a>
-              </p>
+              <p class="pub-title" data-bib-field="title">Enhancing Amazon Product Review Analysis by Using Bidirectional LSTM Neural Networks</p>
+              <p class="pub-authors" data-bib-field="authors"><span class="pub-author">M. S. Sarwar</span>, <span class="pub-author">U. Asgher</span>, and <span class="pub-author pub-author--self">S. U. Rehman</span></p>
+              <p class="pub-venue"><cite data-bib-field="venue">19th International Conference on Emerging Technologies (ICET)</cite>, Topi, Pakistan.</p>
+              <div class="pub-actions">
+                <a class="pub-action-link" href="https://doi.org/10.1109/ICET63392.2024.10935260" target="_blank" rel="noopener noreferrer" data-bib-field="doi" data-bib-value="10.1109/ICET63392.2024.10935260">DOI 10.1109/ICET63392.2024.10935260</a>
+                <button type="button" class="pub-action-btn pub-bibtex-toggle" aria-expanded="false" aria-controls="bib-10">
+                  <svg class="pub-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6L8 9.5L11.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+            </div>
+            <div id="bib-10" class="pub-bibtex-drawer" data-open="false" inert>
+              <div class="pub-bibtex-inner"><div class="pub-bibtex-panel">
+                <div class="pub-bibtex-toolbar"><span>BibTeX &middot; verified fields only</span><button type="button" class="pub-action-btn pub-copy-btn">Copy BibTeX</button></div>
+                <pre class="pub-bibtex-code"><code class="pub-bibtex-output"></code></pre>
+              </div></div>
             </div>
           </li>
         </ol>
+
+        <div id="pub-empty" class="pub-empty" hidden>
+          <p style="margin:0 0 0.65rem;">No publications match the active category and query.</p>
+          <button type="button" id="pub-reset-btn" class="pub-action-btn">Reset filters</button>
+        </div>
       </section>
 
+      <!-- ================================================================
+           SECTION 03: Experience, Education & Interactive Capability Matrix
+           ================================================================ -->
       <section id="background" class="section" aria-labelledby="heading-background">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-num" aria-hidden="true">03</span>
           <div>
-            <h2 id="heading-background">Experience and education</h2>
-            <p class="section-note">Industry leadership, funded research labs, and academic training.</p>
+            <h2 id="heading-background">Experience, education, and stack</h2>
+            <p class="section-note">Industry leadership, funded research labs, academic training, and interactive capability index.</p>
           </div>
         </div>
 
-        <h3 class="subhead">Experience</h3>
-        <ol class="ledger-list" role="list">
-          <li class="ledger-row">
-            <div class="ledger-date tabular">2025 to Present</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">Chief Operating Officer &amp; Technical Lead, SoftSkills Engineering (Pvt) Ltd</p>
-              <p class="ledger-org">Remote &amp; Peshawar</p>
-              <p class="ledger-desc">Directs technical operations, software architecture, backend data pipelines, relational schema modeling, and deployment automation for enterprise data platforms and SaaS products.</p>
+        <!-- Concurrent Career Overlap Strip (2023-2026) -->
+        <div class="concurrency-card reveal" aria-label="Concurrent academic and industry timeline from 2023 to 2026">
+          <div class="concurrency-axis tabular">
+            <span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+          </div>
+          <div class="concurrency-rows">
+            <div class="conc-row">
+              <span class="conc-label">COO, SoftSkills Eng.</span>
+              <div class="conc-track"><span class="conc-span conc-span--active" style="left:54%;width:46%;"></span></div>
             </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">2025 to 2026</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">Lead Machine Learning Researcher, PhysioMIMO-Net</p>
-              <p class="ledger-org">FAST-NUCES &amp; Bahria University Collaborative Initiative</p>
-              <p class="ledger-desc">Built the GPU-accelerated WaveForge simulation pipeline and multi-stream neural architecture for non-invasive four-class intracranial hemorrhage screening from raw MIMO radar signals.</p>
+            <div class="conc-row">
+              <span class="conc-label">PhD AI, Bahria Univ.</span>
+              <div class="conc-track"><span class="conc-span conc-span--active" style="left:79%;width:21%;"></span></div>
             </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">Mar 2024 to Sep 2025</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">Graduate Research Assistant</p>
-              <p class="ledger-org">FAST-NUCES, Peshawar (Supervisor: Dr. Suleman Mir)</p>
-              <p class="ledger-desc">Designed deep learning DoA estimators outperforming MUSIC and ESPRIT at low SNR, neural array interpolation models, and delivered a funded rescue robotics MIMO sensing project. Presented at IEEE-APS APWC 2025 in Palermo, Italy.</p>
+            <div class="conc-row">
+              <span class="conc-label">Lead ML, PhysioMIMO</span>
+              <div class="conc-track"><span class="conc-span" style="left:54%;width:38%;"></span></div>
             </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">Jan 2025 to Jul 2025</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">Graduate Lab Instructor</p>
-              <p class="ledger-org">FAST-NUCES, Peshawar</p>
-              <p class="ledger-desc">Led undergraduate laboratory sessions in Computing Fundamentals and Operating Systems.</p>
+            <div class="conc-row">
+              <span class="conc-label">GRA, FAST-NUCES</span>
+              <div class="conc-track"><span class="conc-span" style="left:31%;width:42%;"></span></div>
             </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">Nov 2023 to Jan 2025</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">Research Assistant, Computer Vision &amp; Data Science</p>
-              <p class="ledger-org">University of Technology (ORIC), Nowshera</p>
-              <p class="ledger-desc">Built automated computer vision dataset annotation pipelines that cut manual labeling effort by 70%, alongside statistical validation on biomedical sensor datasets.</p>
+            <div class="conc-row">
+              <span class="conc-label">RA, UoT Nowshera</span>
+              <div class="conc-track"><span class="conc-span" style="left:22%;width:33%;"></span></div>
             </div>
-          </li>
-        </ol>
+          </div>
+        </div>
 
-        <h3 class="subhead">Education</h3>
-        <ol class="ledger-list" role="list">
-          <li class="ledger-row">
-            <div class="ledger-date tabular">2026 to Present</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">PhD in Artificial Intelligence</p>
-              <p class="ledger-org">Bahria University, Islamabad (H-11 Campus)</p>
-              <p class="ledger-desc">Physics-informed deep learning and computational modeling for non-invasive microwave and radar diagnostic imaging. Supervisor: Dr. Joddat Fatima.</p>
-            </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">2024 to 2026</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">MS in Data Science</p>
-              <p class="ledger-org">FAST National University of Computer and Emerging Sciences (NUCES), Peshawar</p>
-              <p class="ledger-desc">Thesis: Advanced Radar Array Processing for Direction of Arrival Estimation. Supervisor: Dr. Suleman Mir.</p>
-            </div>
-          </li>
-          <li class="ledger-row">
-            <div class="ledger-date tabular">2019 to 2023</div>
-            <div class="ledger-detail">
-              <p class="ledger-role">BS in Information Engineering Technology</p>
-              <p class="ledger-org">University of Technology, Nowshera &middot; CGPA 3.44 / 4.00</p>
-              <p class="ledger-desc">Funded final year project: AI-powered voice assistant with custom deep learning speech recognition reaching 95% accuracy.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="timeline-grid">
+          <div>
+            <h3 class="subhead">Experience</h3>
+            <ol class="ledger-list">
+              <li class="ledger-row ledger-row--current reveal">
+                <div class="ledger-date tabular">2025 to Present</div>
+                <p class="ledger-role">Chief Operating Officer &amp; Technical Lead, SoftSkills Engineering (Pvt) Ltd</p>
+                <p class="ledger-org">Remote &amp; Peshawar</p>
+                <p class="ledger-desc">Directs technical operations, software architecture, backend data pipelines, relational schema modeling, and deployment automation for enterprise data platforms and SaaS products.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">2025 to 2026</div>
+                <p class="ledger-role">Lead Machine Learning Researcher, PhysioMIMO-Net</p>
+                <p class="ledger-org">FAST-NUCES &amp; Bahria University Collaborative Initiative</p>
+                <p class="ledger-desc">Built the GPU-accelerated WaveForge simulation pipeline and multi-stream neural architecture for non-invasive four-class intracranial hemorrhage screening from raw MIMO radar signals.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">Mar 2024 to Sep 2025</div>
+                <p class="ledger-role">Graduate Research Assistant</p>
+                <p class="ledger-org">FAST-NUCES, Peshawar (Supervisor: Dr. Suleman Mir)</p>
+                <p class="ledger-desc">Designed deep learning DoA estimators outperforming MUSIC and ESPRIT at low SNR, neural array interpolation models, and delivered a funded rescue robotics MIMO sensing project. Presented at IEEE-APS APWC 2025 in Palermo, Italy.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">Jan 2025 to Jul 2025</div>
+                <p class="ledger-role">Graduate Lab Instructor</p>
+                <p class="ledger-org">FAST-NUCES, Peshawar</p>
+                <p class="ledger-desc">Led undergraduate laboratory sessions in Computing Fundamentals and Operating Systems.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">Nov 2023 to Jan 2025</div>
+                <p class="ledger-role">Research Assistant, Computer Vision &amp; Data Science</p>
+                <p class="ledger-org">University of Technology (ORIC), Nowshera</p>
+                <p class="ledger-desc">Built automated computer vision dataset annotation pipelines that cut manual labeling effort by 70%, alongside statistical validation on biomedical sensor datasets.</p>
+              </li>
+            </ol>
+          </div>
 
-        <h3 class="subhead">Technical stack</h3>
-        <dl class="skills-grid">
-          <div class="skill-row">
-            <dt>Programming</dt>
-            <dd>Python, CUDA, MATLAB, C, Rust, Kotlin, SQL, Bash</dd>
+          <div>
+            <h3 class="subhead">Education</h3>
+            <ol class="ledger-list">
+              <li class="ledger-row ledger-row--current reveal">
+                <div class="ledger-date tabular">2026 to Present</div>
+                <p class="ledger-role">PhD in Artificial Intelligence</p>
+                <p class="ledger-org">Bahria University, Islamabad (H-11 Campus)</p>
+                <p class="ledger-desc">Physics-informed deep learning and computational modeling for non-invasive microwave and radar diagnostic imaging. Supervisor: Dr. Joddat Fatima.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">2024 to 2026</div>
+                <p class="ledger-role">MS in Data Science</p>
+                <p class="ledger-org">FAST National University of Computer and Emerging Sciences (NUCES), Peshawar</p>
+                <p class="ledger-desc">Thesis: Advanced Radar Array Processing for Direction of Arrival Estimation. Supervisor: Dr. Suleman Mir.</p>
+              </li>
+              <li class="ledger-row reveal">
+                <div class="ledger-date tabular">2019 to 2023</div>
+                <p class="ledger-role">BS in Information Engineering Technology</p>
+                <p class="ledger-org">University of Technology, Nowshera &middot; CGPA 3.44 / 4.00</p>
+                <p class="ledger-desc">Funded final year project: AI-powered voice assistant with custom deep learning speech recognition reaching 95% accuracy.</p>
+              </li>
+            </ol>
           </div>
-          <div class="skill-row">
-            <dt>Machine learning</dt>
-            <dd>PyTorch, TensorFlow, Keras, CNNs, Transformers, LSTMs, Physics-Informed ML, Hugging Face, OpenCV, Scikit-learn</dd>
+        </div>
+
+        <!-- Interactive 35-Skill Capability Matrix -->
+        <h3 class="subhead">Technical stack (35 verified skills)</h3>
+        <div class="matrix-controls">
+          <div class="preset-group" role="group" aria-label="Filter capability matrix by domain">
+            <button type="button" class="chip-btn" data-matrix-filter="all" aria-pressed="true">All (35)</button>
+            <button type="button" class="chip-btn" data-matrix-filter="em" aria-pressed="false">EM &amp; Radar</button>
+            <button type="button" class="chip-btn" data-matrix-filter="ml" aria-pressed="false">Deep Learning</button>
+            <button type="button" class="chip-btn" data-matrix-filter="sys" aria-pressed="false">Systems &amp; Edge</button>
+            <button type="button" class="chip-btn" data-matrix-filter="lang" aria-pressed="false">Spoken Languages</button>
           </div>
-          <div class="skill-row">
-            <dt>Simulation &amp; RF</dt>
-            <dd>3D Maxwell FDTD, MIMO radar, DoA estimation (MUSIC, ESPRIT), beamforming, Cole-Cole tissue models, Meep, SciPy</dd>
+          <span class="mono-stack">Click any skill to inspect connected work</span>
+        </div>
+
+        <div class="matrix-grid" id="skill-matrix">
+          <div class="skill-group" data-group="prog">
+            <h4 class="skill-group-title">Programming</h4>
+            <div class="skill-pills">
+              <button type="button" class="skill-pill" data-domains="ml,em,sys" data-projects="WaveForge, PhysioMIMO-Net, Polymarket Paper Trail, Bitplane RTX Run Kit">Python</button>
+              <button type="button" class="skill-pill" data-domains="em,ml,sys" data-projects="WaveForge, Bitplane RTX Run Kit">CUDA</button>
+              <button type="button" class="skill-pill" data-domains="em" data-projects="Radar Array Processing &amp; DoA Estimation">MATLAB</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="ATLAS-Edge">C</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="Ferrite OS">Rust</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="ScanGrove, Blade Swarm, Block Burst">Kotlin</button>
+              <button type="button" class="skill-pill" data-domains="sys,ml" data-projects="SoftSkills Engineering data platforms">SQL</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="Bitplane RTX Run Kit, deployment automation">Bash</button>
+            </div>
           </div>
-          <div class="skill-row">
-            <dt>Systems &amp; mobile</dt>
-            <dd>Android (Jetpack Compose, CameraX, ML Kit), bare-metal ARM64, Raspberry Pi, Linux, Docker, Git</dd>
+
+          <div class="skill-group" data-group="ml">
+            <h4 class="skill-group-title">Machine learning</h4>
+            <div class="skill-pills">
+              <button type="button" class="skill-pill" data-domains="ml,em" data-projects="WaveForge, PhysioMIMO-Net, Bitplane RTX Run Kit">PyTorch</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="RIN-PO &amp; clinical ML studies">TensorFlow</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="RIN-PO &amp; speech recognition FYP">Keras</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="PhysioMIMO-Net, Sorghum Leaf Disease (FIT 2025)">CNNs</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="Bitplane RTX Run Kit (5 LLMs, 16K to 1M)">Transformers</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="RIN-PO (KAIS 2025), Amazon Review Bi-LSTM (ICET 2024)">LSTMs</button>
+              <button type="button" class="skill-pill" data-domains="ml,em" data-projects="WaveForge, PhysioMIMO-Net">Physics-Informed ML</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="Bitplane RTX Run Kit">Hugging Face</button>
+              <button type="button" class="skill-pill" data-domains="ml,sys" data-projects="UoT Nowshera annotation pipelines, ScanGrove">OpenCV</button>
+              <button type="button" class="skill-pill" data-domains="ml" data-projects="Hybrid Quantum-Classical PCOS (QMI 2025), Sorghum SVM">Scikit-learn</button>
+            </div>
           </div>
-          <div class="skill-row">
-            <dt>Languages</dt>
-            <dd>English (fluent), Urdu (native), Shina (native), Pashto (fluent)</dd>
+
+          <div class="skill-group" data-group="rf">
+            <h4 class="skill-group-title">Simulation &amp; RF</h4>
+            <div class="skill-pills">
+              <button type="button" class="skill-pill" data-domains="em" data-projects="WaveForge">3D Maxwell FDTD</button>
+              <button type="button" class="skill-pill" data-domains="em,ml" data-projects="PhysioMIMO-Net, APWC 2025, FAST-NUCES rescue robotics">MIMO radar</button>
+              <button type="button" class="skill-pill" data-domains="em" data-projects="MS Thesis, APWC 2025, IEEE TSP &amp; MSSP manuscripts">DoA estimation (MUSIC, ESPRIT)</button>
+              <button type="button" class="skill-pill" data-domains="em" data-projects="WaveForge DAS reconstruction, PhysioMIMO-Net">beamforming</button>
+              <button type="button" class="skill-pill" data-domains="em" data-projects="WaveForge dispersive biological tissue modeling">Cole-Cole tissue models</button>
+              <button type="button" class="skill-pill" data-domains="em" data-projects="WaveForge baseline benchmarks">Meep</button>
+              <button type="button" class="skill-pill" data-domains="em,ml" data-projects="WaveForge, biomedical statistical validation">SciPy</button>
+            </div>
           </div>
-        </dl>
+
+          <div class="skill-group" data-group="sys">
+            <h4 class="skill-group-title">Systems &amp; mobile</h4>
+            <div class="skill-pills">
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="ScanGrove, Blade Swarm, Block Burst">Android (Jetpack Compose, CameraX, ML Kit)</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="Ferrite OS">bare-metal ARM64</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="Ferrite OS (BCM2711)">Raspberry Pi</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="Bitplane RTX Run Kit (Ubuntu), SoftSkills Engineering">Linux</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="SoftSkills Engineering deployment automation">Docker</button>
+              <button type="button" class="skill-pill" data-domains="sys" data-projects="All open-source repositories &amp; GitHub Actions ledger">Git</button>
+            </div>
+          </div>
+
+          <div class="skill-group" data-group="lang">
+            <h4 class="skill-group-title">Languages</h4>
+            <div class="skill-pills">
+              <button type="button" class="skill-pill" data-domains="lang" data-projects="Academic writing, international conferences, remote engineering">English (fluent)</button>
+              <button type="button" class="skill-pill" data-domains="lang" data-projects="Native speaker">Urdu (native)</button>
+              <button type="button" class="skill-pill" data-domains="lang" data-projects="Native speaker">Shina (native)</button>
+              <button type="button" class="skill-pill" data-domains="lang" data-projects="Fluent speaker">Pashto (fluent)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-readout" id="matrix-readout" role="status" aria-live="polite">
+          Showing all 35 verified skills across 5 groups. Select a skill pill to trace connected systems and publications.
+        </div>
       </section>
 
+      <!-- ================================================================
+           SECTION 04: Android Applications (3 Tactile Interactive Micro-Previews)
+           ================================================================ -->
       <section id="apps" class="section" aria-labelledby="heading-apps">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-num" aria-hidden="true">04</span>
           <div>
             <h2 id="heading-apps">Android applications</h2>
-            <p class="section-note">Independent mobile products built and published on Google Play, along with official app policies.</p>
+            <p class="section-note">Independent mobile products built and published on Google Play, along with official app policies. Hover or tap each instrument preview.</p>
           </div>
         </div>
 
-        <ul class="apps-list" role="list">
-          <li class="app-row">
-            <div class="app-main">
-              <div class="app-title-line">
-                <h3>ScanGrove: PDF Scanner &amp; Tools</h3>
-                <span class="mono-id">com.scangrove.pdfscanner</span>
-              </div>
-              <p>
+        <div class="ap-bento-grid">
+          <!-- Card 1: ScanGrove -->
+          <article class="ap-card reveal">
+            <div class="ap-stage sg-stage" data-sg-stage data-filter-idx="0" role="button" tabindex="0" aria-label="ScanGrove preview: click or press Enter to cycle 8 document enhancement filters">
+              <svg class="ap-svg" viewBox="0 0 320 130" width="320" height="130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sg-beam-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--sg-accent)" stop-opacity="0"/>
+                    <stop offset="78%" stop-color="var(--sg-accent)" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="var(--sg-accent)" stop-opacity="0.86"/>
+                  </linearGradient>
+                  <clipPath id="sg-doc-clip"><rect x="114" y="16" width="92" height="98" rx="3"/></clipPath>
+                  <pattern id="sg-bg-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(23,22,20,0.07)" stroke-width="0.6"/>
+                  </pattern>
+                </defs>
+                <rect width="320" height="130" fill="url(#sg-bg-grid)"/>
+                <g fill="none" stroke="var(--sg-bracket)" stroke-width="1.2">
+                  <path d="M 96 20 V 10 H 106"/><path d="M 214 10 H 224 V 20"/>
+                  <path d="M 96 110 V 120 H 106"/><path d="M 214 120 H 224 V 110"/>
+                </g>
+                <g class="ap-mono-svg" fill="var(--ink-3)">
+                  <text x="14" y="24">OFFLINE</text>
+                  <text x="14" y="36">BATCH &middot; OCR</text>
+                  <text x="14" y="106">PDF TOOLS</text>
+                  <text x="14" y="117">MERGE &middot; SIGN</text>
+                </g>
+                <g class="ap-mono-svg" text-anchor="end">
+                  <text x="306" y="24" fill="var(--sg-accent)" data-sg-filter-num>FILTER 01/08</text>
+                  <text x="306" y="36" fill="var(--ink)" data-sg-filter-name>ORIGINAL</text>
+                  <text x="306" y="106" fill="var(--ink-3)" data-sg-state>AUTO QUAD</text>
+                  <text x="306" y="117" fill="var(--ink-3)">TAP: FILTER</text>
+                </g>
+                <g class="sg-doc">
+                  <rect x="114" y="16" width="92" height="98" rx="3" fill="var(--sg-paper)" stroke="var(--sg-paper-border)" stroke-width="0.9"/>
+                  <g fill="var(--sg-ink)" opacity="0.88">
+                    <rect x="142" y="24" width="36" height="3.2" rx="1"/>
+                    <rect x="149" y="30" width="22" height="1.8" rx="0.8" opacity="0.45"/>
+                    <line x1="122" y1="36.5" x2="198" y2="36.5" stroke="var(--sg-ink)" stroke-width="0.7" stroke-dasharray="2.5 2" opacity="0.35"/>
+                    <rect class="sg-ocr-hit sg-hit-1" x="121" y="41.5" width="78" height="6.5" rx="1.5" fill="var(--sg-accent)"/>
+                    <rect class="sg-ocr-hit sg-hit-2" x="121" y="51.5" width="78" height="6.5" rx="1.5" fill="var(--sg-accent)"/>
+                    <rect class="sg-ocr-hit sg-hit-3" x="121" y="61.5" width="78" height="6.5" rx="1.5" fill="var(--sg-accent)"/>
+                    <rect class="sg-ocr-hit sg-hit-4" x="121" y="71.5" width="78" height="6.5" rx="1.5" fill="var(--sg-accent)"/>
+                    <rect x="124" y="43.5" width="38" height="2.4" rx="1"/><rect x="182" y="43.5" width="14" height="2.4" rx="1" opacity="0.7"/>
+                    <rect x="124" y="53.5" width="46" height="2.4" rx="1"/><rect x="185" y="53.5" width="11" height="2.4" rx="1" opacity="0.7"/>
+                    <rect x="124" y="63.5" width="31" height="2.4" rx="1"/><rect x="180" y="63.5" width="16" height="2.4" rx="1" opacity="0.7"/>
+                    <rect x="124" y="73.5" width="42" height="2.4" rx="1"/><rect x="183" y="73.5" width="13" height="2.4" rx="1" opacity="0.7"/>
+                    <line x1="122" y1="82.5" x2="198" y2="82.5" stroke="var(--sg-ink)" stroke-width="0.7" opacity="0.35"/>
+                    <rect x="124" y="86.5" width="24" height="3" rx="1"/><rect x="176" y="86.5" width="20" height="3" rx="1"/>
+                  </g>
+                  <g clip-path="url(#sg-doc-clip)">
+                    <g class="sg-beam">
+                      <rect x="114" y="-8" width="92" height="24" fill="url(#sg-beam-grad)"/>
+                      <line x1="114" y1="16" x2="206" y2="16" stroke="var(--sg-accent)" stroke-width="1.6"/>
+                    </g>
+                  </g>
+                  <rect x="114" y="16" width="92" height="98" rx="2" fill="none" stroke="var(--sg-accent)" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <g fill="var(--sg-paper)" stroke="var(--sg-accent)" stroke-width="1.4">
+                    <circle cx="114" cy="16" r="3"/><circle cx="206" cy="16" r="3"/><circle cx="206" cy="114" r="3"/><circle cx="114" cy="114" r="3"/>
+                  </g>
+                </g>
+              </svg>
+              <button type="button" class="ap-stage-pill" data-sg-pause aria-pressed="false">Pause</button>
+            </div>
+            <div class="ap-body">
+              <h3 class="ap-card-title">ScanGrove: PDF Scanner &amp; Tools</h3>
+              <span class="ap-pkg">com.scangrove.pdfscanner</span>
+              <p class="ap-desc">
                 Offline, watermark-free document and receipt scanner with continuous batch capture, perspective cropping, eight enhancement filters, on-device OCR, and a local PDF toolkit for merging, splitting, compressing, signing, and password locking files.
               </p>
-            </div>
-            <div class="app-links">
-              <a href="/scangrove_privacy_policy.html">Privacy Policy</a>
-            </div>
-          </li>
-
-          <li class="app-row">
-            <div class="app-main">
-              <div class="app-title-line">
-                <h3>Blade Swarm</h3>
-                <span class="mono-id">com.bladeswarm.survivor</span>
+              <div class="ap-footer">
+                <a href="/scangrove_privacy_policy.html">Privacy Policy</a>
               </div>
-              <p>
+            </div>
+          </article>
+
+          <!-- Card 2: Blade Swarm -->
+          <article class="ap-card reveal">
+            <div class="ap-stage bs-stage" data-bs-stage role="button" tabindex="0" aria-pressed="false" aria-label="Blade Swarm arena preview: click or press Enter to toggle wave surge tempo">
+              <svg class="ap-svg" viewBox="0 0 320 130" width="320" height="130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bs-sweep-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--bs-accent)" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="var(--bs-accent)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="var(--bs-ring)" stroke-width="0.9">
+                  <circle cx="160" cy="65" r="50" stroke-dasharray="2 3"/>
+                  <circle cx="160" cy="65" r="34"/>
+                  <circle cx="160" cy="65" r="25" stroke="var(--bs-accent)" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+                  <circle cx="160" cy="65" r="14"/>
+                </g>
+                <g class="ap-mono-svg" fill="var(--bs-muted)">
+                  <text x="14" y="24">AUTO-TARGET</text>
+                  <text x="14" y="36" fill="var(--bs-accent)">ORBIT &times;3</text>
+                  <text x="14" y="106">SURVIVOR</text>
+                  <text x="14" y="117">ARENA RADAR</text>
+                </g>
+                <g class="ap-mono-svg" text-anchor="end">
+                  <text x="306" y="24" fill="var(--bs-enemy)" data-bs-wave>WAVE 04</text>
+                  <text x="306" y="36" fill="var(--bs-muted)" data-bs-tempo>STD TEMPO</text>
+                  <text x="306" y="117" fill="var(--bs-muted)">TAP: SURGE</text>
+                </g>
+                <g class="bs-radar-sweep">
+                  <path d="M 160 65 L 160 15 A 50 50 0 0 1 197.16 31.54 Z" fill="url(#bs-sweep-grad)"/>
+                  <line x1="160" y1="65" x2="160" y2="15" stroke="var(--bs-accent)" stroke-width="1"/>
+                </g>
+                <g class="bs-lock">
+                  <line x1="160" y1="65" x2="195" y2="52" stroke="var(--bs-accent)" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+                  <rect x="191.5" y="48.5" width="7" height="7" rx="1" fill="none" stroke="var(--bs-accent)" stroke-width="1"/>
+                </g>
+                <g transform="translate(160, 65)">
+                  <g class="bs-enemy-dot" style="--dx:50.7px;--dy:18.5px;--delay:-0.2s;"><circle r="2.6"/></g>
+                  <g class="bs-enemy-dot" style="--dx:16.7px;--dy:51.4px;--delay:-0.8s;"><circle r="2.4"/></g>
+                  <g class="bs-enemy-dot" style="--dx:-33.2px;--dy:42.6px;--delay:-1.4s;"><circle r="2.6"/></g>
+                  <g class="bs-enemy-dot" style="--dx:-52.8px;--dy:11.2px;--delay:-2.0s;"><circle r="2.3"/></g>
+                  <g class="bs-enemy-dot" style="--dx:-44.2px;--dy:-31.0px;--delay:-2.5s;"><circle r="2.6"/></g>
+                  <g class="bs-enemy-dot" style="--dx:-11.2px;--dy:-52.8px;--delay:-3.0s;"><circle r="2.4"/></g>
+                  <g class="bs-enemy-dot" style="--dx:31.0px;--dy:-44.2px;--delay:-0.5s;"><circle r="2.5"/></g>
+                  <g class="bs-enemy-dot" style="--dx:51.9px;--dy:-14.9px;--delay:-1.7s;"><circle r="2.6"/></g>
+                </g>
+                <g class="bs-blades">
+                  <g><path d="M 154.5 37.5 L 167.5 40 L 155.5 42.8 L 158.2 40 Z" fill="var(--bs-blade)"/></g>
+                  <g transform="rotate(120 160 65)"><path d="M 154.5 37.5 L 167.5 40 L 155.5 42.8 L 158.2 40 Z" fill="var(--bs-blade)"/></g>
+                  <g transform="rotate(240 160 65)"><path d="M 154.5 37.5 L 167.5 40 L 155.5 42.8 L 158.2 40 Z" fill="var(--bs-blade)"/></g>
+                </g>
+                <g>
+                  <circle cx="160" cy="65" r="7.5" fill="none" stroke="var(--bs-accent)" stroke-width="1" class="bs-core-pulse"/>
+                  <polygon points="160,60.2 164.8,65 160,69.8 155.2,65" fill="var(--bs-blade)" stroke="var(--bs-accent)" stroke-width="1.1"/>
+                </g>
+              </svg>
+            </div>
+            <div class="ap-body">
+              <h3 class="ap-card-title">Blade Swarm</h3>
+              <span class="ap-pkg">com.bladeswarm.survivor</span>
+              <p class="ap-desc">
                 Fast-paced Android action survival arena game with auto-targeting combat, escalating enemy waves, weapon upgrades, and responsive touch controls.
               </p>
-            </div>
-            <div class="app-links">
-              <a href="mailto:09-213262-001@student.bahria.edu.pk?subject=Blade%20Swarm%20Support">Support</a>
-            </div>
-          </li>
-
-          <li class="app-row">
-            <div class="app-main">
-              <div class="app-title-line">
-                <h3>Block Burst</h3>
-                <span class="mono-id">com.timberblock.woodpuzzle</span>
+              <div class="ap-footer">
+                <a href="mailto:09-213262-001@student.bahria.edu.pk?subject=Blade%20Swarm%20Support">Support</a>
               </div>
-              <p>
+            </div>
+          </article>
+
+          <!-- Card 3: Block Burst -->
+          <article class="ap-card reveal">
+            <div class="ap-stage bb-stage" data-bb-stage tabindex="0" aria-label="Block Burst 8 by 8 puzzle board: click any row or press Enter to trigger a row clear">
+              <svg class="ap-svg" viewBox="0 0 320 130" width="320" height="130" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive 8 by 8 block puzzle preview">
+                <defs>
+                  <pattern id="bb-slot-pattern" x="108.9" y="13.9" width="13" height="13" patternUnits="userSpaceOnUse">
+                    <rect x="0" y="0" width="11.2" height="11.2" rx="2.1" fill="var(--bb-slot)"/>
+                  </pattern>
+                </defs>
+                <g class="ap-mono-svg" fill="var(--bb-muted)">
+                  <text x="14" y="24">8&times;8 BOARD</text>
+                  <text x="14" y="36" fill="var(--bb-accent)" data-bb-clears>CLEARS 00</text>
+                  <text x="14" y="94">CLASSIC</text>
+                  <text x="14" y="106">60 LEVELS</text>
+                  <text x="14" y="117">DAILY RUN</text>
+                </g>
+                <g class="ap-mono-svg" text-anchor="end">
+                  <text x="306" y="24" fill="var(--bb-accent)" data-bb-combo>COMBO &times;1</text>
+                  <text x="306" y="36" fill="var(--bb-muted)">TAP / HOVER</text>
+                  <text x="306" y="47" fill="var(--bb-muted)">ANY ROW</text>
+                </g>
+                <rect x="103" y="8" width="114" height="114" rx="5" fill="var(--bb-tray)" stroke="var(--bb-tray-border)" stroke-width="1.2"/>
+                <rect x="108.9" y="13.9" width="102.2" height="102.2" fill="url(#bb-slot-pattern)"/>
+                <g data-bb-rows></g>
+                <g data-bb-flashes pointer-events="none"></g>
+              </svg>
+            </div>
+            <div class="ap-body">
+              <h3 class="ap-card-title">Block Burst</h3>
+              <span class="ap-pkg">com.timberblock.woodpuzzle</span>
+              <p class="ap-desc">
                 Tactile 8x8 block puzzle game for Android featuring Classic Endless, 60 Adventure Levels, and Daily Challenges.
               </p>
+              <div class="ap-footer">
+                <a href="/privacy_policy.html">Privacy Policy</a>
+                <a href="/terms_of_service.html">Terms of Service</a>
+              </div>
             </div>
-            <div class="app-links">
-              <a href="/privacy_policy.html">Privacy Policy</a>
-              <a href="/terms_of_service.html">Terms of Service</a>
-            </div>
-          </li>
-        </ul>
+          </article>
+        </div>
       </section>
 
-      <section id="contact" class="section contact-section" aria-labelledby="heading-contact">
-        <div class="section-head">
+      <!-- ================================================================
+           SECTION 05: Contact Hub & Live Timezone Signal
+           ================================================================ -->
+      <section id="contact" class="section" aria-labelledby="heading-contact">
+        <div class="section-head reveal">
           <span class="section-num" aria-hidden="true">05</span>
           <div>
             <h2 id="heading-contact">Contact</h2>
@@ -522,45 +1139,83 @@
           </div>
         </div>
 
-        <dl class="contact-list">
-          <div class="contact-row">
-            <dt>Direct email</dt>
-            <dd><a href="mailto:shahzaibelbert@gmail.com">shahzaibelbert@gmail.com</a></dd>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Direct email</span>
+                <a class="contact-val" href="mailto:shahzaibelbert@gmail.com">shahzaibelbert@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy-text="shahzaibelbert@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">University email</span>
+                <a class="contact-val" href="mailto:09-213262-001@student.bahria.edu.pk">09-213262-001@student.bahria.edu.pk</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy-text="09-213262-001@student.bahria.edu.pk">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Location &amp; local clock</span>
+                <span class="contact-val">Islamabad &amp; Peshawar, Pakistan (UTC+5, available remotely worldwide)</span>
+                <div class="mono-stack tabular" id="pkt-clock-contact" style="margin-top:0.2rem;">Local time: PKT --:--</div>
+              </div>
+            </div>
           </div>
-          <div class="contact-row">
-            <dt>University email</dt>
-            <dd><a href="mailto:09-213262-001@student.bahria.edu.pk">09-213262-001@student.bahria.edu.pk</a></dd>
+
+          <div class="contact-card reveal">
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Verified profiles</span>
+                <div class="profile-links" style="margin-top:0.45rem;">
+                  <a class="btn-secondary" href="https://github.com/shahzaibshazoo" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="btn-secondary" href="https://scholar.google.com/citations?user=-8eqch4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                  <a class="btn-secondary" href="https://www.linkedin.com/in/shahzaib-ur-rehman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a class="btn-secondary" href="https://orcid.org/0009-0004-2662-1013" target="_blank" rel="noopener noreferrer">ORCID</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Quick keyboard navigation</span>
+                <span class="contact-val">Press Ctrl+K (or Cmd+K) anywhere to jump across projects, papers, and display controls.</span>
+              </div>
+            </div>
           </div>
-          <div class="contact-row">
-            <dt>Profiles</dt>
-            <dd class="inline-links">
-              <a href="https://github.com/shahzaibshazoo" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://scholar.google.com/citations?user=-8eqch4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-              <a href="https://www.linkedin.com/in/shahzaib-ur-rehman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://orcid.org/0009-0004-2662-1013" target="_blank" rel="noopener noreferrer">ORCID</a>
-            </dd>
-          </div>
-          <div class="contact-row">
-            <dt>Location</dt>
-            <dd>Islamabad &amp; Peshawar, Pakistan (UTC+5, available remotely worldwide)</dd>
-          </div>
-        </dl>
+        </div>
+        <div id="contact-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
     </div>
   </main>
 
+  <!-- Architectural Footer -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>&copy; <span id="year">2026</span> Shahzaib ur Rehman</p>
+      <p style="margin:0;">&copy; <span id="year">2026</span> Shahzaib ur Rehman</p>
       <nav aria-label="Legal and verification">
         <ul class="footer-links">
           <li><a href="/scangrove_privacy_policy.html">ScanGrove Privacy</a></li>
           <li><a href="/privacy_policy.html">Block Burst Privacy</a></li>
           <li><a href="/terms_of_service.html">Terms of Service</a></li>
           <li><a href="/app-ads.txt">app-ads.txt</a></li>
+          <li><a href="/ads.txt">ads.txt</a></li>
         </ul>
       </nav>
     </div>
   </footer>
+
+  <!-- Native <dialog> Command Palette -->
+  <dialog id="cmd-dialog" class="cmd-dialog" aria-labelledby="cmd-label">
+    <div class="cmd-head">
+      <label id="cmd-label" class="sr-only" for="cmd-input">Jump to section, project, or action</label>
+      <input id="cmd-input" class="cmd-input" type="search" placeholder="Jump to section, project, paper, or toggle..." autocomplete="off">
+      <button type="button" class="chip-btn" id="cmd-close-btn">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
+  </dialog>
 </body>
 </html>
