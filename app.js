@@ -76,10 +76,15 @@
     motionBtn.addEventListener('click', () => setMotion(isReducedMotion() ? 'full' : 'reduced'));
   }
   if (osReducedMql) {
-    osReducedMql.addEventListener('change', () => {
+    const onMotionChange = () => {
       syncControlButtons();
       motionListeners.forEach((fn) => fn(isReducedMotion()));
-    });
+    };
+    if (typeof osReducedMql.addEventListener === 'function') {
+      osReducedMql.addEventListener('change', onMotionChange);
+    } else if (typeof osReducedMql.addListener === 'function') {
+      osReducedMql.addListener(onMotionChange);
+    }
   }
   syncControlButtons();
 
@@ -150,8 +155,15 @@
       this._widgets.set(w.id, w);
       this._ordered = Array.from(this._widgets.values()).sort((a, b) => b.priority - a.priority);
       if (w.element && this._io) {
+        const rect = w.element.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.bottom > 0 && rect.top < vh + 40) {
+          w.visible = true;
+          w.ratio = 1;
+        }
         this._elToWidget.set(w.element, w);
         this._io.observe(w.element);
+        this._maybeRenderStatic(w);
       } else {
         this._maybeRenderStatic(w);
       }
@@ -289,15 +301,40 @@
    * ------------------------------------------------------------------------ */
   const reveals = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && !isReducedMotion()) {
-    const revIO = new IntersectionObserver((entries, obs) => {
-      for (let i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          entries[i].target.classList.add('is-revealed');
-          obs.unobserve(entries[i].target);
-        }
+    const vh = window.innerHeight || 800;
+    const pending = [];
+    reveals.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.96) {
+        el.classList.add('is-revealed');
+      } else {
+        pending.push(el);
       }
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
-    reveals.forEach((el) => revIO.observe(el));
+    });
+    if (pending.length > 0) {
+      root.classList.add('js-reveal-armed');
+      const revIO = new IntersectionObserver((entries, obs) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-revealed');
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+      pending.forEach((el) => revIO.observe(el));
+
+      // Fail-safe: ensure no revealed element can ever remain invisible after scroll or delay
+      const sweepVisible = () => {
+        const curH = window.innerHeight || 800;
+        pending.forEach((el) => {
+          if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < curH + 100) {
+            el.classList.add('is-revealed');
+            revIO.unobserve(el);
+          }
+        });
+      };
+      window.addEventListener('scroll', sweepVisible, { passive: true });
+    }
   } else {
     reveals.forEach((el) => el.classList.add('is-revealed'));
   }
@@ -343,12 +380,23 @@
     window.addEventListener('resize', () => moveNavIndicator(activeNav), { passive: true });
   }
 
-  // Close mobile popover when clicking any nav link inside it
+  // Close mobile popover when clicking any nav link inside it (+ fallback when Popover API absent)
   const mobileMenu = document.getElementById('site-menu');
+  const menuBtn = document.querySelector('.menu-button');
   if (mobileMenu) {
+    const hasNativePopover = typeof mobileMenu.showPopover === 'function';
+    if (!hasNativePopover && menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('is-open');
+      });
+    }
     mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('a') && typeof mobileMenu.hidePopover === 'function') {
-        mobileMenu.hidePopover();
+      if (e.target.closest('a')) {
+        if (hasNativePopover && typeof mobileMenu.hidePopover === 'function') {
+          try { mobileMenu.hidePopover(); } catch (_) {}
+        } else {
+          mobileMenu.classList.remove('is-open');
+        }
       }
     });
   }

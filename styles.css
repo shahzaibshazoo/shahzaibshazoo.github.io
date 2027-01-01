@@ -441,6 +441,7 @@ a:hover {
 
 /* Native Popover Mobile Menu */
 .mobile-menu-popover {
+  display: none;
   margin: 0;
   inset: auto;
   top: calc(var(--header-h) + 2.2rem);
@@ -451,6 +452,18 @@ a:hover {
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
+  z-index: 150;
+}
+
+.mobile-menu-popover.is-open {
+  display: block;
+  position: fixed;
+}
+
+@supports selector(:popover-open) {
+  .mobile-menu-popover:popover-open {
+    display: block;
+  }
 }
 
 .mobile-menu-popover::backdrop {
@@ -741,8 +754,6 @@ a:hover {
 .section {
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
   border-bottom: 1px solid var(--line);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 680px;
 }
 
 .section:last-of-type {
@@ -784,9 +795,14 @@ a:hover {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  opacity: 1;
+  transform: none;
   transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.js-reveal-armed .reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
 }
 
 .reveal.is-revealed {
@@ -2110,6 +2126,10 @@ a:hover {
   overflow: hidden;
 }
 
+.cmd-dialog:not([open]) {
+  display: none;
+}
+
 .cmd-dialog::backdrop {
   background: rgba(17, 18, 20, 0.5);
 }
@@ -2252,7 +2272,8 @@ a:hover {
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal,
+  .js-reveal-armed .reveal:not(.is-revealed) { opacity: 1; transform: none; transition: none; }
   .nav-indicator,
   .pub-tab-indicator,
   .pub-bibtex-drawer,
@@ -2270,7 +2291,8 @@ a:hover {
   .sg-doc { transform: none; }
 }
 
-:root[data-motion="reduced"] .reveal {
+:root[data-motion="reduced"] .reveal,
+:root[data-motion="reduced"].js-reveal-armed .reveal:not(.is-revealed) {
   opacity: 1;
   transform: none;
   transition: none;
